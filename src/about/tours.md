@@ -17,6 +17,6 @@ To tour our preschool (the Child-Parent Center), call [(773) 534-5790](tel:+1773
 - Maria Marquez Rodriguez: [mnmarquezrodriguez@cps.edu](mailto:mnmarquezrodriguez@cps.edu)
 - Dara Ramirez: [dmramirez@cps.edu](mailto:dmramirez@cps.edu)
 
-Learn more about [our preschool](/families/preschool/) and [how to enroll](/enroll/).
+Learn more about [our preschool](/learning/pre-k/) and [how to enroll](/enroll/).
 
 <p class="page-action"><a class="btn btn--primary" href="{{ site.links.tourForm }}">Request a tour {{ site.links.tourForm | externalIcon | safe }}</a></p>

@@ -136,6 +136,17 @@ html:not(.js) [data-search-toggle] { display: none; }
 .header-btn--menu[aria-expanded="true"] .icon-menu { display: none; }
 .header-btn--menu[aria-expanded="true"] .icon-x { display: block; }
 
+/* Enroll: the one gold button in the bar (DESIGN.md 10.2). Phones use the quick tasks in the menu. */
+.header-btn--enroll {
+  display: none;
+  padding-inline: var(--space-4);
+  background: var(--color-action-primary-bg);
+  color: var(--color-action-primary-fg);
+  text-decoration: none;
+}
+.header-btn--enroll:hover { background: color-mix(in srgb, var(--color-action-primary-bg) 92%, black); color: var(--color-action-primary-fg); }
+@media (min-width: 768px) { .header-btn--enroll { display: inline-flex; } }
+
 /* Narrow phones: the Menu button stacks its label under the icon so the wordmark keeps its room. */
 @media (max-width: 459.98px) {
   .brand { gap: var(--space-2); }
@@ -215,8 +226,10 @@ html:not(.js) [data-search-toggle] { display: none; }
   text-transform: uppercase;
 }
 
-/* ---------- Mobile menu (< 1024px): full-screen navy panel under the bar ---------- */
-@media (max-width: 1023.98px) {
+/* ---------- Mobile menu (< 1280px): full-screen navy panel under the bar ----------
+   The bar fits the wordmark, six sections and the Enroll button on one line from 1280px
+   (DESIGN.md 10.2); below that, tablets and small laptops use the Menu button. */
+@media (max-width: 1279.98px) {
   .site-menu {
     position: fixed;
     inset: var(--menu-top, var(--header-height)) 0 0 0;
@@ -279,8 +292,8 @@ html:not(.js) [data-search-toggle] { display: none; }
   .site-menu__tasks { margin-top: var(--space-6); }
 }
 
-/* ---------- Desktop navigation (>= 1024px) ---------- */
-@media (min-width: 1024px) {
+/* ---------- Desktop navigation (>= 1280px) ---------- */
+@media (min-width: 1280px) {
   .site-header__bar {
     min-height: var(--header-height);
     padding-block: 0;
@@ -320,7 +333,7 @@ html:not(.js) [data-search-toggle] { display: none; }
     background: var(--color-surface-brand-strong);
     border-top: 4px solid var(--color-surface-accent);
   }
-  /* The last section's list opens leftward so it never runs past the right edge at 1024px. */
+  /* The last section's list opens leftward so it never runs past the right edge at 1280px. */
   .site-nav__item:last-child .site-nav__sub { left: auto; right: 0; }
   .site-nav__sub a { gap: var(--space-1); padding: var(--space-2) var(--space-4); font-size: 16px; }
 }
@@ -366,7 +379,7 @@ html:not(.js) [data-search-toggle] { display: none; }
 
 /* Mobile: a full-width field under the header. Desktop: the panel overlays the bar, so the
    field opens inline to the left of the search button (the nav underneath is made inert). */
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .site-search {
     position: absolute;
     inset: 0;

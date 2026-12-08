@@ -12,6 +12,7 @@ pride:
     label: Grades
   - value: "00:1"
     label: Student–teacher ratio
+vision: Courtenay gives every student a school that challenges their mind and cares for their feelings, at every ability level.
 welcome_title: A message from the principal
 welcome_photo_placeholder: Principal Mendez
 welcome_link: /about/principal/

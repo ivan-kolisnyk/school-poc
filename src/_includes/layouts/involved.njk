@@ -1,0 +1,28 @@
+---
+layout: layouts/page.njk
+---
+{#- Get Involved pages: the page body, then, for the councils (LSC, BAC, PAC), the parts every
+    council page shares. Each part hides when empty, heading included, so a page without them
+    (Volunteer, Friends of Courtenay) is a plain page.
+    Front matter: members? [{ name, role? }], meetings?, openings?, how_to_join? (Markdown). -#}
+{{ content | safe }}
+{%- if members and members.length %}
+<h2>{{ strings.councils.members }}</h2>
+<ul>
+  {%- for m in members %}
+  <li><strong>{{ m.name }}</strong>{% if m.role %}, {{ m.role }}{% endif %}</li>
+  {%- endfor %}
+</ul>
+{%- endif %}
+{%- if (meetings or "") | trim %}
+<h2>{{ strings.councils.meetings }}</h2>
+{{ meetings | markdown | safe }}
+{%- endif %}
+{%- if (openings or "") | trim %}
+<h2>{{ strings.councils.openings }}</h2>
+{{ openings | markdown | safe }}
+{%- endif %}
+{%- if (how_to_join or "") | trim %}
+<h2>{{ strings.councils.join }}</h2>
+{{ how_to_join | markdown | safe }}
+{%- endif %}

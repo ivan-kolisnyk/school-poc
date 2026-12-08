@@ -30,11 +30,12 @@ const section = (name, variant) => home$(variant).querySelector(`main [data-home
 
 test("homepage sections come in the blueprint order", () => {
   const order = main().querySelectorAll("[data-home-section]").map((el) => el.getAttribute("data-home-section"));
-  const expected = ["hero", "actions", "tasks", "menu", "news", "events", "welcome"]
-    .filter((s) => s !== "news" || newsPosts().length > 0);
+  const expected = ["hero", "actions", "tasks", "menu", "news", "events", "vision", "welcome"]
+    .filter((s) => s !== "news" || newsPosts().length > 0)
+    .filter((s) => s !== "vision" || String(fm.vision ?? "").trim());
   assert.deepEqual(order, expected);
   assert.deepEqual(main("home-fixture").querySelectorAll("[data-home-section]").map((el) => el.getAttribute("data-home-section")),
-    ["hero", "actions", "tasks", "menu", "news", "events", "welcome"]);
+    ["hero", "actions", "tasks", "menu", "news", "events", "vision", "welcome"]);
 });
 
 test("one h1, in the hero, with the headline and the highlight in gold", () => {
@@ -124,6 +125,20 @@ test("an unsafe welcome link is left out, with a build warning", () => {
   assert.equal(w.querySelectorAll("a").filter((a) => text(a) === "Read the full message").length, 0);
   assert.doesNotMatch(w.toString(), /javascript:/);
   assert.match(buildLog("unsafe-link"), /\[links\].*index\.md.*welcome_link "javascript:alert\(1\)"/);
+});
+
+test("our vision: the sentence from the front matter and a link to About; hidden when empty", () => {
+  const v = section("vision");
+  if (String(fm.vision ?? "").trim()) {
+    assert.equal(text(v.querySelector(".home-vision__text")), String(fm.vision).trim());
+    assert.equal(v.querySelector("a").getAttribute("href"), `${PREFIX}/about/`);
+  } else {
+    assert.equal(v, null);
+  }
+  const f = section("vision", "home-fixture");
+  assert.equal(text(f.querySelector("h2")), "Our vision");
+  assert.equal(text(f.querySelector(".home-vision__text")), "Every child is known, challenged and cared for.");
+  assert.equal(section("vision", "welcome-photo"), null, "no vision, no band");
 });
 
 test("button pair: Enroll now then Book a tour", () => {

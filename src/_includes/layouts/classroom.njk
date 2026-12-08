@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+---
+{#- One classroom (src/learning/classrooms/, edited in Pages CMS as "Classrooms"): the class
+    team picked from the staff directory, then the teacher's message about the class.
+    Front matter: title, order, team? (staff file paths), photo? + photo_alt? + photo_placeholder?.
+    Empty parts hide, headings included. -#}
+{%- set headerTitle = title -%}
+{%- set headerSentence = false -%}
+{%- set headerCrumbs = [{ label: strings.nav.learning, url: paths.learning }, { label: strings.classrooms.title, url: paths.classrooms }] -%}
+{%- set headerDate = false -%}
+{%- set headerIntro = intro -%}
+{% include "partials/page-header.njk" %}
+{%- set members = team | teamMembers(collections.staff, page.inputPath) %}
+
+<div class="section">
+  <div class="container">
+    {%- set hasMessage = (content or "") | trim %}
+    {%- if photo or photo_placeholder or hasMessage %}
+    <div class="page-body prose">
+      {%- if photo or photo_placeholder %}
+      <div class="page-photo">{% photoSlot photo, photo_alt, photo_placeholder, "3 / 2", "(min-width: 744px) 680px, 100vw" %}</div>
+      {%- endif %}
+      {%- if hasMessage %}
+      <h2>{{ strings.classrooms.messageHeading }}</h2>
+      {{ content | bodyHeadings(2) | safe }}
+      {%- endif %}
+    </div>
+    {%- endif %}
+    {%- if members.length %}
+    <section class="classroom-team" aria-labelledby="classroom-team-title">
+      <h2 class="section-title" id="classroom-team-title">{{ strings.classrooms.teamHeading }}</h2>
+      <ul class="staff-grid" role="list">
+        {%- for person in members %}
+        {% include "partials/staff-card.njk" %}
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+    <p class="post__back"><a class="text-link" href="{{ paths.classrooms }}">{% icon "arrow-left" %}<span>{{ strings.classrooms.all }}</span></a></p>
+  </div>
+</div>

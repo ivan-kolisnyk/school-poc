@@ -1,7 +1,8 @@
 [
-  { "key": "about", "url": "/about/" },
-  { "key": "families", "url": "/families/" },
-  { "key": "enroll", "url": "/enroll/" },
-  { "key": "news", "url": "/news/" },
-  { "key": "contact", "url": "/contact/" }
+  {"key": "about", "url": "/about/"},
+  {"key": "learning", "url": "/learning/"},
+  {"key": "families", "url": "/families/"},
+  {"key": "involved", "url": "/get-involved/"},
+  {"key": "news", "url": "/news/"},
+  {"key": "contact", "url": "/contact/"}
 ]

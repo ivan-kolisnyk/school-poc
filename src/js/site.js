@@ -2,7 +2,7 @@
 // Self-initializing; no exports. Everything works by keyboard, pointer and touch (DESIGN.md 10.0).
 (() => {
   const root = document.documentElement;
-  const desktop = window.matchMedia("(min-width: 1024px)");
+  const desktop = window.matchMedia("(min-width: 1280px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex='-1'])";
   const EXIT_MS = 150; // --dur-fast; exits are quicker than the 200ms enter.

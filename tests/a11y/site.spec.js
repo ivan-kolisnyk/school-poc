@@ -9,10 +9,10 @@ if (!existsSync("_site/news")) {
 const post = readdirSync("_site/news", { withFileTypes: true }).find((d) => d.isDirectory() && d.name !== "page")?.name;
 if (!post) throw new Error("_site/news has no post folders: the a11y suite needs at least one news post.");
 const pages = [
-  "/", "/news/", `/news/${post}/`, "/events/", "/about/", "/families/preschool/", "/families/lunch-menu/",
+  "/", "/news/", `/news/${post}/`, "/events/", "/about/", "/learning/pre-k/", "/families/lunch-menu/",
   "/enroll/", "/staff/", "/contact/", "/search/", "/404.html",
 ];
-const widths = [320, 390, 768, 1024, 1440];
+const widths = [320, 390, 768, 1024, 1280, 1440];
 const tags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
 
 /** Wait for finite animations (the hero entrance) to end, so checks see the resting page. */

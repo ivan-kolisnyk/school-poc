@@ -7,8 +7,9 @@
     "label": "Main",
     "submenu": "{label} pages",
     "about": "About",
+    "learning": "Learning",
     "families": "Families",
-    "enroll": "Enroll",
+    "involved": "Get Involved",
     "news": "News & Events",
     "contact": "Contact"
   },
@@ -25,7 +26,8 @@
   },
   "buttons": {
     "search": "Search",
-    "menu": "Menu"
+    "menu": "Menu",
+    "enroll": "Enroll"
   },
   "alertLabels": {
     "notice": "Notice",
@@ -70,6 +72,18 @@
   "pages": {
     "inSection": "In this section"
   },
+  "classrooms": {
+    "title": "Classrooms",
+    "messageHeading": "About our class",
+    "teamHeading": "Our team",
+    "all": "All classrooms"
+  },
+  "councils": {
+    "members": "Members",
+    "meetings": "Meetings",
+    "openings": "Open seats",
+    "join": "How to join"
+  },
   "breadcrumb": {
     "label": "Breadcrumb",
     "home": "Home"
@@ -111,7 +125,9 @@
     "newsHeading": "Tiger news",
     "seeAllNews": "See all news",
     "eventsHeading": "Upcoming events",
-    "readFullMessage": "Read the full message"
+    "readFullMessage": "Read the full message",
+    "visionHeading": "Our vision",
+    "aboutLink": "More about Courtenay"
   },
   "menu": {
     "heading": "Today's menu",

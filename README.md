@@ -78,17 +78,23 @@ To end an alert early:
 
 ### Edit pages
 
-1. Go to **About pages**, **Families pages**, **Enroll page** or **Contact page**.
+1. Go to **About pages**, **Learning pages**, **Families pages**, **Get Involved pages**, **Enroll page** or **Contact page**.
 2. Open the page.
 3. Change the **Page title**, the **Short introduction** or the **Content**.
 4. Optional: change **Menu order**. This number sets the position of the page in the menu of its section. The page with the smallest number is first.
 5. Click **Save**.
 
-On **About pages**, the field **Portrait placeholder label** shows a labeled square placeholder at the top of the page. The principal's page uses it until a real photo is available.
-
 On **About pages**, **Portrait placeholder label** shows a labeled square photo placeholder at the top of the page. The principal's page uses it until a real photo exists. Upload the photo in **Portrait photo** to replace it.
 
-On **Families pages**, **Page photo placeholder label** names the photo a page still needs, for example "Preschoolers at a reading table". Upload it in **Page photo** to replace the placeholder.
+On **Learning pages** and **Families pages**, **Page photo placeholder label** names the photo a page still needs, for example "Preschoolers at a reading table". Upload it in **Page photo** to replace the placeholder.
+
+**Drafts.** Tick **Draft (not on the website)** to work on a page before it goes live. A draft page is not on the website at all: not in the menu, not in search. Untick it and save to publish. *Our community agreement* (About) and *Sensory room* (Learning) start as drafts with instructions in their **Content**.
+
+**Classrooms** has one entry per class. Pick the class's team in **Class team** from the Staff entries: the teacher first, then the assistants. To add someone who is not listed, add them in **Staff** first. The teacher's message goes in **About our class**. A class shows on the Classrooms page once it is not a draft. Each new school year, update the teams and messages.
+
+On **Get Involved pages**, the council pages (LSC, BAC, PAC) have extra fields: **Members**, **Meetings**, **Open seats** and **How to join**. Each one shows under its own heading, and an empty one is hidden. Leave them empty on other pages.
+
+The **Enroll page** is not in the menu: the gold **Enroll** button at the top of every page, the homepage buttons and the quick tasks lead to it.
 Headings in **Content** fit under the page title automatically. A "Heading 1" shows as a section heading. A heading never skips a level.
 
 Follow these writing rules:
@@ -97,7 +103,7 @@ Follow these writing rules:
 - Use headings that name the subject. Write "Lunch menu". Do not write "Nourishing young minds".
 - For a link to a PDF file, write what the file is and its size. Example: "LSC minutes, Oct 2026 (PDF, 220 KB)".
 
-The **Homepage** entry holds the headline, the three pride numbers and the principal's welcome. The site hides the pride numbers until the school confirms the real figures. Use only real numbers.
+The **Homepage** entry holds the headline, the three pride numbers, **Our vision** (one or two sentences in a navy band, linking to the About page) and the principal's welcome. The site hides the pride numbers until the school confirms the real figures. Use only real numbers.
 
 The **School details** entry holds the address, the phone number, the office hours and the links for the quick tasks. The quick tasks are the parent portal and the full lunch menu on MealViewer. These details show on every page.
 
@@ -134,7 +140,8 @@ To remove a person:
 | Top of the homepage | **Homepage** → **Hero photo** |
 | Next to the principal's welcome on the homepage | **Homepage** → **Welcome photo** |
 | Top of the principal's page | **About pages** → *A message from the principal* → **Portrait photo** |
-| Top of the Athletics, Before & after care and Preschool pages | **Families pages** → the page → **Page photo** |
+| Top of the Before & after school page | **Families pages** → *Before & after school* → **Page photo** |
+| Top of the Pre-K and Curiosity Classroom pages | **Learning pages** → the page → **Page photo** |
 
 The map on the Contact page is not a photo; an admin replaces it.
 
@@ -343,7 +350,8 @@ To move to a custom domain (for example `courtenay.cps.edu`):
 |---|---|
 | `src/index.md` | Homepage content (hero, pride numbers, welcome) |
 | `src/news/` | One file for each news post |
-| `src/about/`, `src/families/`, `src/enroll/`, `src/contact/` | Inner pages |
+| `src/about/`, `src/learning/`, `src/families/`, `src/get-involved/`, `src/enroll/`, `src/contact/` | Inner pages; `src/_data/nav.json` lists the menu sections |
+| `src/learning/classrooms/` | One file for each class |
 | `src/staff/people/` | One file for each staff member |
 | `src/_data/site.json` | School details, links, calendar address |
 | `src/_settings/alert.json` | The alert banner |

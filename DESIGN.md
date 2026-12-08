@@ -270,15 +270,18 @@ Top of every page, above the header, full width.
 - No scrolling ticker.
 
 ### 10.2 Header and navigation
-- **Navy bar**, sticky on scroll. Left: shield + two-line wordmark (COURTENAY TIGERS / Language Arts Center · Pre-K–8). Right: **language switch**, search icon, and **Menu** button (mobile) or the nav (desktop ≥ 1024px).
+- **Navy bar**, sticky on scroll. Left: shield + two-line wordmark (COURTENAY TIGERS / Language Arts Center · Pre-K–8). Right: **language switch**, the gold **Enroll** button (≥ 768px), search icon, and **Menu** button (below 1280px) or the nav (≥ 1280px, where the six sections and Enroll fit on one line).
 - **Language switch** (phase 2 — appears only once Spanish pages exist; never a dead link): shows the *other* language in that language — "Español" on English pages, "English" on Spanish pages (`lang` set on the link). It goes to the **same page** in the other language, never back to the homepage. It is visible in the header at every width (not hidden in the menu), Barlow 600, gold text, ≥ 44px tap area.
-- **Top-level navigation — five items, by audience/task:**
-  1. **About** — mission & values, our staff, tours, LSC & PAC
-  2. **Families** — calendar, lunch menu, parent portal, before/after care, payments, preschool, kindergarten readiness, athletics
-  3. **Enroll** — how to enroll, tours, preschool enrollment
-  4. **News & Events**
-  5. **Contact** — contact, directions, staff directory
-- **Staff links** (Frontline, Kronos, Aspen staff) move to a "Staff" link in the footer. Volunteer moves under About.
+- **Top-level navigation — six items, by audience/task** (revised 2026-12 for the Learning and Get Involved content):
+  1. **About** — about Courtenay (vision, mission, values), community agreement, message from the principal, our staff, tours
+  2. **Learning** — Pre-K, classrooms (one page per class, not in the dropdown), social-emotional learning, support for every student (MTSS), Curiosity Classroom, sensory room
+  3. **Families** — events, CPS calendar, lunch menu, parent portal, before & after school (care, classes, sports), payments, kindergarten readiness
+  4. **Get Involved** — volunteer, LSC, BAC, PAC, Friends of Courtenay
+  5. **News & Events**
+  6. **Contact** — contact, directions, staff directory
+- **Enroll** is not a section: it is a single page, reached from the gold header button (≥ 768px), the homepage button pair and the quick tasks (which phones also get in the menu).
+- **Drafts:** any page can be saved in Pages CMS as a draft; a draft is not built, so unfinished pages never show.
+- **Staff links** (Frontline, Kronos, Aspen staff) move to a "Staff" link in the footer.
 - Desktop: Oswald 500 uppercase, 16px, white; active item has a 4px gold underline. Dropdowns are simple lists (no mega-menu needed at this size).
 - Mobile: full-screen navy menu, items 20px, each row ≥ 48px tall, with the six quick tasks repeated at the bottom. The Menu button announces its open/closed state.
 - External links (Aspen, CPS calendar, meal menu) show a small "opens CPS site" icon and open in the same tab.

@@ -1,0 +1,14 @@
+{#- One person's card (DESIGN.md 10.11): photo or initials, name, role, email. Used by the staff
+    directory and the classroom pages. Set `person` (the staff entry's data) before including. -#}
+<li class="staff-card">
+  {%- if person | staffPhoto %}
+  <img class="staff-card__photo" src="{{ person.photo }}" alt="{{ person.photo_alt }}" sizes="(min-width: 1024px) 264px, (min-width: 768px) 30vw, 45vw">
+  {%- else %}
+  <span class="staff-card__initials" aria-hidden="true">{{ person.name | initials }}</span>
+  {%- endif %}
+  <h3 class="staff-card__name">{{ person.name }}</h3>
+  <p class="staff-card__role">{{ person.role }}</p>
+  {%- if person.email %}
+  <p class="staff-card__email"><a href="mailto:{{ person.email }}">{{ person.email }}<span class="visually-hidden"> {{ strings.staff.emailFor | replace('{name}', person.name) }}</span></a></p>
+  {%- endif %}
+</li>

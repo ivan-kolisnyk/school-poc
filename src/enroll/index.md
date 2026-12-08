@@ -8,7 +8,7 @@ Enrolling early helps us plan classes and staff for the year.
 
 - **Kindergarten to 8th grade, inside our attendance area:** Courtenay is your neighborhood Chicago Public Schools (CPS) school. Check your address with the [CPS School Locator](https://schoolinfo.cps.edu/schoollocator/index.html).
 - **Kindergarten to 8th grade, outside our attendance area:** apply through [GoCPS](https://go.cps.edu), the CPS application and lottery website.
-- **Preschool:** apply through [Chicago Early Learning](https://www.chicagoearlylearning.org). See [our preschool](/families/preschool/).
+- **Preschool:** apply through [Chicago Early Learning](https://www.chicagoearlylearning.org). See [our preschool](/learning/pre-k/).
 
 {% callout %}
 **Kindergarten:** your child must be five years old by September 1.

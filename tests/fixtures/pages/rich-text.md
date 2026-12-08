@@ -8,7 +8,7 @@ portrait_placeholder: Fixture portrait
 ---
 # A pasted Heading 1
 
-Apply through [GoCPS](https://go.cps.edu), the CPS application and lottery website, or [Chicago Early Learning](https://www.chicagoearlylearning.org). Email [the office](mailto:Courtenay_Tigers@cps.edu) or see [our preschool](/families/preschool/).
+Apply through [GoCPS](https://go.cps.edu), the CPS application and lottery website, or [Chicago Early Learning](https://www.chicagoearlylearning.org). Email [the office](mailto:Courtenay_Tigers@cps.edu) or see [our preschool](/learning/pre-k/).
 
 #### A Heading 4 straight after
 

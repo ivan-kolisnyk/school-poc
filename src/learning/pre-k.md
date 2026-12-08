@@ -1,7 +1,7 @@
 ---
-title: Preschool
+title: Pre-K
 intro: Full-day Pre-K for 3- and 4-year-olds at the Courtenay Child-Parent Center.
-order: 7
+order: 1
 photo_placeholder: Preschoolers at a reading table
 ---
 ## About our preschool

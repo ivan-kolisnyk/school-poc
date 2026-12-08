@@ -116,6 +116,10 @@ content:
             type: string
             description: Use real numbers only. Do not guess.
           - { name: label, label: Label, type: string }
+      - name: vision
+        label: Our vision (one or two sentences)
+        type: text
+        description: Shown in a navy band above the principal's welcome, with a link to the About page. Keep it short; the full vision and mission live on the About page. Leave empty to hide the band.
       - { name: welcome_title, label: Welcome title, type: string }
       - name: welcome_photo
         label: Welcome photo (optional)
@@ -196,7 +200,98 @@ content:
         label: Menu order
         type: number
         description: Position in the section menu. Smaller numbers come first.
+      - name: draft
+        label: Draft (not on the website)
+        type: boolean
+        description: While ticked, this page is not on the website. Untick it and save to publish the page.
       - { name: body, label: Content, type: rich-text }
+
+  - name: learning
+    label: Learning pages
+    type: collection
+    path: src/learning
+    exclude: [learning.json, classrooms.njk, classrooms]
+    # Slug-only file names, so a new page gets a clean URL, not a dated one.
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, order]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Page title, type: string, required: true }
+      - { name: intro, label: Short introduction, type: text }
+      - { name: section, type: string, hidden: true, default: learning }
+      - name: photo
+        label: Page photo (optional)
+        type: image
+        description: A photo at the top of the page. Without a photo the placeholder label below is shown.
+      - name: photo_alt
+        label: Page photo description
+        type: string
+        description: Describe what's happening in the photo for people who can't see it. The photo will not show without this.
+      - name: photo_placeholder
+        label: Page photo placeholder label (optional)
+        type: string
+        description: Names the photo this page still needs, for example "Children in the Curiosity Classroom". Shown as a labeled placeholder until a photo is added. Leave empty for none.
+      - name: order
+        label: Menu order
+        type: number
+        description: Position in the section menu. Smaller numbers come first.
+      - name: draft
+        label: Draft (not on the website)
+        type: boolean
+        description: While ticked, this page is not on the website. Untick it and save to publish the page.
+      - { name: body, label: Content, type: rich-text }
+
+  - name: classrooms
+    label: Classrooms
+    type: collection
+    path: src/learning/classrooms
+    exclude: [classrooms.json]
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, order, draft]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Class name, type: string, required: true, description: "For example 4th grade or Pre-K (3-year-olds)." }
+      - name: order
+        label: Order on the list
+        type: number
+        description: Position on the Classrooms page. Smaller numbers come first.
+      - name: team
+        label: Class team
+        type: reference
+        description: Pick the teacher first, then assistants and the rest of the team, from the Staff entries. To add someone new, add them in Staff first.
+        options:
+          collection: staff
+          multiple: true
+          label: "{fields.name} ({fields.role})"
+          search: name,role
+      - name: photo
+        label: Page photo (optional)
+        type: image
+        description: A photo at the top of the page. Without a photo the placeholder label below is shown.
+      - name: photo_alt
+        label: Page photo description
+        type: string
+        description: Describe what's happening in the photo for people who can't see it. The photo will not show without this.
+      - name: photo_placeholder
+        label: Page photo placeholder label (optional)
+        type: string
+        description: Names the photo this page still needs, for example "Children in the Curiosity Classroom". Shown as a labeled placeholder until a photo is added. Leave empty for none.
+      - name: draft
+        label: Draft (not on the website)
+        type: boolean
+        description: While ticked, this page is not on the website. Untick it and save to publish the page.
+      - name: body
+        label: About our class (the teacher's message)
+        type: rich-text
+        description: The teacher's message to families, for example the classroom, how the class learns, and what is coming up. Leave empty to show only the team.
 
   - name: families
     label: Families pages
@@ -231,6 +326,68 @@ content:
         label: Menu order
         type: number
         description: Position in the section menu. Smaller numbers come first.
+      - name: draft
+        label: Draft (not on the website)
+        type: boolean
+        description: While ticked, this page is not on the website. Untick it and save to publish the page.
+      - { name: body, label: Content, type: rich-text }
+
+  - name: involved
+    label: Get Involved pages
+    type: collection
+    path: src/get-involved
+    exclude: [get-involved.json]
+    # Slug-only file names, so a new page gets a clean URL, not a dated one.
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, order]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Page title, type: string, required: true }
+      - { name: intro, label: Short introduction, type: text }
+      - { name: section, type: string, hidden: true, default: involved }
+      - name: photo
+        label: Page photo (optional)
+        type: image
+        description: A photo at the top of the page. Without a photo the placeholder label below is shown.
+      - name: photo_alt
+        label: Page photo description
+        type: string
+        description: Describe what's happening in the photo for people who can't see it. The photo will not show without this.
+      - name: photo_placeholder
+        label: Page photo placeholder label (optional)
+        type: string
+        description: Names the photo this page still needs, for example "Children in the Curiosity Classroom". Shown as a labeled placeholder until a photo is added. Leave empty for none.
+      - name: order
+        label: Menu order
+        type: number
+        description: Position in the section menu. Smaller numbers come first.
+      - name: members
+        label: Members (councils only)
+        type: object
+        list: true
+        description: For the LSC, BAC and PAC. Leave empty on other pages.
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: role, label: Role, type: string, description: "For example Chair or Parent member." }
+      - name: meetings
+        label: Meetings (councils only)
+        type: text
+        description: When and where the council meets. Leave empty on other pages.
+      - name: openings
+        label: Open seats (councils only)
+        type: text
+        description: Seats open now. Leave empty when there are none; the section then hides.
+      - name: how_to_join
+        label: How to join (councils only)
+        type: text
+      - name: draft
+        label: Draft (not on the website)
+        type: boolean
+        description: While ticked, this page is not on the website. Untick it and save to publish the page.
       - { name: body, label: Content, type: rich-text }
 
   - name: enroll
