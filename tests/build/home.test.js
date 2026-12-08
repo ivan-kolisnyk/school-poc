@@ -154,13 +154,13 @@ test("button pair: Enroll now then Book a tour", () => {
 
 test("quick tasks: six links in order with the right destinations", () => {
   const links = section("tasks").querySelectorAll("a");
-  assert.deepEqual(links.map(text), ["Calendar", "Lunch menu", "Parent portal", "Enroll", "Before & after care", "Contact"]);
+  assert.deepEqual(links.map(text), ["Calendar", "Lunch menu", "Parent portal", "Enroll", "After school", "Contact"]);
   assert.deepEqual(links.map((a) => a.getAttribute("href")), [
     `${PREFIX}/events/`,
     `${PREFIX}/families/lunch-menu/`,
     site.links.parentPortal,
     `${PREFIX}/enroll/`,
-    `${PREFIX}/families/before-after-care/`,
+    `${PREFIX}/families/before-after-school/`,
     `${PREFIX}/contact/`,
   ]);
   assert.ok(section("tasks").querySelector(".quick-tasks--tiles"));
@@ -168,7 +168,7 @@ test("quick tasks: six links in order with the right destinations", () => {
 
 test("quick-task and nav URLs are each defined once", () => {
   const partial = readFileSync(path.join(root, "src/_includes/partials/quick-tasks.njk"), "utf8");
-  for (const url of ["/enroll/", "/contact/", "/events/", "/families/before-after-care/"]) {
+  for (const url of ["/enroll/", "/contact/", "/events/", "/families/before-after-school/"]) {
     assert.ok(!partial.includes(`"${url}"`), `quick-tasks.njk must not hard-code ${url}`);
   }
 });

@@ -307,7 +307,7 @@ Top of every page, above the header, full width.
 - Hover: background darkens ~8% and a 2px gold underline/border appears on secondary; press: shifts down 1px. Focus: 3px gold ring offset 2px (navy ring on gold buttons).
 
 ### 10.6 Quick tasks
-- A grid of exactly **six** tasks: Calendar · Lunch menu · Parent portal · Enroll · Before & after care · Contact. (When Spanish launches, "Español" replaces Before & after care, which moves into the Families menu.)
+- A grid of exactly **six** tasks: Calendar · Lunch menu · Parent portal · Enroll · After school · Contact. (When Spanish launches, "Español" replaces After school, which stays in the Families menu as Before & after school.)
 - 3 columns on mobile, 6 in one row on desktop. Each tile: Lucide icon (navy) above an Oswald uppercase label, separated by 1px `--line` dividers, white background.
 - Whole tile is the tap target (≥ 88px tall on mobile). Hover: background `--surface` and gold bottom bar.
 - Placed directly after the hero on the homepage and repeated at the bottom of the mobile menu.

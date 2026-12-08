@@ -20,7 +20,7 @@
       { "key": "lunchMenu", "label": "Lunch menu" },
       { "key": "parentPortal", "label": "Parent portal" },
       { "key": "enroll", "label": "Enroll" },
-      { "key": "care", "label": "Before & after care" },
+      { "key": "care", "label": "After school" },
       { "key": "contact", "label": "Contact" }
     ]
   },

@@ -18,7 +18,7 @@ export default function () {
     classrooms: "/learning/classrooms/",
     events: "/events/",
     tours: "/about/tours/",
-    beforeAfterCare: "/families/before-after-care/",
+    afterSchool: "/families/before-after-school/",
     lunchMenu: "/families/lunch-menu/",
     staff: "/staff/", // built by Task 10
   };

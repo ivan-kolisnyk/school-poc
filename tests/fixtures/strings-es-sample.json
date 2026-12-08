@@ -20,7 +20,7 @@
       { "key": "lunchMenu", "label": "Menú del almuerzo" },
       { "key": "parentPortal", "label": "Portal para padres" },
       { "key": "enroll", "label": "Inscripción" },
-      { "key": "care", "label": "Cuidado antes y después de clases" },
+      { "key": "care", "label": "Programas después de clases" },
       { "key": "contact", "label": "Contáctenos" }
     ]
   },

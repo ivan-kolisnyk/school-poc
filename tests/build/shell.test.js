@@ -84,14 +84,14 @@ test("mobile menu repeats the six quick tasks at the bottom", () => {
   const menu = home.querySelector(`#${home.querySelector("[data-menu-toggle]").getAttribute("aria-controls")}`);
   const tasks = menu.querySelectorAll(".quick-tasks a");
   assert.deepEqual(tasks.map(text), [
-    "Calendar", "Lunch menu", "Parent portal", "Enroll", "Before & after care", "Contact",
+    "Calendar", "Lunch menu", "Parent portal", "Enroll", "After school", "Contact",
   ]);
   assert.deepEqual(tasks.map((a) => a.getAttribute("href")), [
     "/school-poc/events/",
     "/school-poc/families/lunch-menu/",
     site.links.parentPortal,
     "/school-poc/enroll/",
-    "/school-poc/families/before-after-care/",
+    "/school-poc/families/before-after-school/",
     "/school-poc/contact/",
   ]);
 });
