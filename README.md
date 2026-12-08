@@ -86,6 +86,9 @@ To end an alert early:
 
 On **About pages**, the field **Portrait placeholder label** shows a labeled square placeholder at the top of the page. The principal's page uses it until a real photo is available.
 
+On **About pages**, **Portrait placeholder label** shows a labeled square photo placeholder at the top of the page. The principal's page uses it until a real photo exists. Upload the photo in **Portrait photo** to replace it.
+
+On **Families pages**, **Page photo placeholder label** names the photo a page still needs, for example "Preschoolers at a reading table". Upload it in **Page photo** to replace the placeholder.
 Headings in **Content** fit under the page title automatically. A "Heading 1" shows as a section heading. A heading never skips a level.
 
 Follow these writing rules:
@@ -123,6 +126,17 @@ To remove a person:
 **Order within group** is optional. If you leave it empty, the directory sorts the group by name. If a person has no photo, the directory shows the initials of the person in a navy circle.
 
 ### Add a photo and a photo description
+
+**Which photos are still needed?** Every striped box on the site is a photo waiting to be added, and its label says what to take. Each one has a photo field in Pages CMS:
+
+| Striped box on the site | Where to upload it in Pages CMS |
+| --- | --- |
+| Top of the homepage | **Homepage** → **Hero photo** |
+| Next to the principal's welcome on the homepage | **Homepage** → **Welcome photo** |
+| Top of the principal's page | **About pages** → *A message from the principal* → **Portrait photo** |
+| Top of the Athletics, Before & after care and Preschool pages | **Families pages** → the page → **Page photo** |
+
+The map on the Contact page is not a photo; an admin replaces it.
 
 1. Click a photo field.
 2. Upload the image. Use a JPG, PNG or WebP file.

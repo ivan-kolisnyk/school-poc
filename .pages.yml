@@ -117,7 +117,15 @@ content:
             description: Use real numbers only. Do not guess.
           - { name: label, label: Label, type: string }
       - { name: welcome_title, label: Welcome title, type: string }
-      - { name: welcome_photo_placeholder, label: Welcome photo placeholder label, type: string }
+      - name: welcome_photo
+        label: Welcome photo (optional)
+        type: image
+        description: A square photo next to the principal's welcome, usually the principal. Without a photo the labeled placeholder is shown.
+      - name: welcome_photo_alt
+        label: Welcome photo description
+        type: string
+        description: Describe the photo for people who can't see it, for example "Principal Mendez greeting students at the door". The photo will not show without this.
+      - { name: welcome_photo_placeholder, label: Welcome photo placeholder label (shown when there is no photo), type: string }
       - name: welcome_link
         label: Welcome link
         type: string
@@ -172,10 +180,18 @@ content:
       - { name: title, label: Page title, type: string, required: true }
       - { name: intro, label: Short introduction, type: text }
       - { name: section, type: string, hidden: true, default: about }
+      - name: portrait
+        label: Portrait photo (optional)
+        type: image
+        description: A square headshot at the top of the page, for example the principal. Without a photo the placeholder label below is shown.
+      - name: portrait_alt
+        label: Portrait photo description
+        type: string
+        description: Describe the photo for people who can't see it, for example "Principal Mendez in the school library". The photo will not show without this.
       - name: portrait_placeholder
         label: Portrait placeholder label (optional)
         type: string
-        description: Shows a labeled square photo placeholder at the top of the page, for example "Principal Mendez". Leave empty for none.
+        description: Shows a labeled square photo placeholder at the top of the page until a portrait photo is added, for example "Principal Mendez". Leave empty for none.
       - name: order
         label: Menu order
         type: number
@@ -199,6 +215,18 @@ content:
       - { name: title, label: Page title, type: string, required: true }
       - { name: intro, label: Short introduction, type: text }
       - { name: section, type: string, hidden: true, default: families }
+      - name: photo
+        label: Page photo (optional)
+        type: image
+        description: A photo at the top of the page. Without a photo the placeholder label below is shown.
+      - name: photo_alt
+        label: Page photo description
+        type: string
+        description: Describe what's happening in the photo for people who can't see it. The photo will not show without this.
+      - name: photo_placeholder
+        label: Page photo placeholder label (optional)
+        type: string
+        description: Names the photo this page still needs, for example "Preschoolers at a reading table". Shown as a labeled placeholder until a photo is added. Leave empty for none.
       - name: order
         label: Menu order
         type: number

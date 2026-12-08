@@ -20,6 +20,7 @@ await build({ name: "home-fixture", env: { HOME_FIXTURE: "tests/fixtures/home/ho
 await build({ name: "no-news", env: { NEWS_EMPTY: "1" } });
 await build({ name: "hero-no-alt", env: { HOME_FIXTURE: "tests/fixtures/home/hero-without-alt.md" } });
 await build({ name: "unsafe-link", env: { HOME_FIXTURE: "tests/fixtures/home/unsafe-link.md" } });
+await build({ name: "welcome-photo", env: { HOME_FIXTURE: "tests/fixtures/home/welcome-photo.md" } });
 
 const home$ = (variant) => page("index.html", variant);
 const main = (variant) => home$(variant).querySelector("main");
@@ -74,7 +75,12 @@ test("pride band is hidden for now: no section and no placeholder numbers on the
 test("welcome: title, photo placeholder and the read-more link from the front matter", () => {
   const w = section("welcome");
   assert.equal(text(w.querySelector("h2")), String(fm.welcome_title ?? "").trim());
-  assert.equal(w.querySelector(".ph").getAttribute("aria-label"), `Photo placeholder: ${fm.welcome_photo_placeholder ?? ""}`.trim());
+  if (showsPhoto(fm.welcome_photo, fm.welcome_photo_alt)) {
+    assert.equal(w.querySelector(".home-welcome__photo img").getAttribute("alt"), String(fm.welcome_photo_alt).trim());
+    assert.equal(w.querySelector(".ph"), null);
+  } else if (String(fm.welcome_photo_placeholder ?? "").trim()) {
+    assert.equal(w.querySelector(".ph").getAttribute("aria-label"), `Photo placeholder: ${String(fm.welcome_photo_placeholder).trim()}`);
+  }
   const link = w.querySelectorAll("a").find((a) => text(a) === "Read the full message");
   const href = safeHref(fm.welcome_link);
   if (href) assert.equal(link.getAttribute("href"), prefixed(href));
@@ -102,6 +108,15 @@ test("fixture: welcome message, its pasted headings re-levelled under the sectio
   assert.equal(home$("home-fixture").querySelectorAll("h1").length, 1, "a pasted Heading 1 is not a second h1");
   const link = w.querySelectorAll("a").find((a) => text(a) === "Read the full message");
   assert.equal(link.getAttribute("href"), `${PREFIX}/about/principal/`);
+});
+
+test("fixture: an uploaded welcome photo replaces the placeholder", () => {
+  const w = section("welcome", "welcome-photo");
+  const img = w.querySelector(".home-welcome__photo img");
+  assert.equal(img.getAttribute("alt"), "Principal Mendez greeting students");
+  assert.ok(img.getAttribute("src").startsWith(`${PREFIX}/img/`), "a responsive picture from the image plugin");
+  assert.equal(w.querySelector(".ph"), null);
+  assert.doesNotMatch(buildLog("welcome-photo"), /\[photos\]/);
 });
 
 test("an unsafe welcome link is left out, with a build warning", () => {

@@ -2,9 +2,8 @@
 title: Preschool
 intro: Full-day Pre-K for 3- and 4-year-olds at the Courtenay Child-Parent Center.
 order: 7
+photo_placeholder: Preschoolers at a reading table
 ---
-{% placeholder "Preschoolers at a reading table", "3 / 2" %}
-
 ## About our preschool
 
 The Courtenay Child-Parent Center (CPC) serves children ages 3 to 5. We support the whole family and help children grow from preschool through 3rd grade.

@@ -36,6 +36,14 @@
   line-height: var(--lh-small);
 }
 
+/* Photo slot: an uploaded photo cropped to its placeholder's shape (lib/photo-slot.js). */
+.photo-slot {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
 /* ---------- Header (DESIGN.md 10.2) ---------- */
 html.menu-open { overflow: hidden; }
 
