@@ -57,7 +57,9 @@ The website is not the only channel in an emergency. CPS mass notifications rema
 3. **Menu order** sets where the page appears in its section's menu. Smaller numbers come first.
 4. Click **Save**.
 
-On **About pages**, **Portrait placeholder label** shows a labeled square photo placeholder at the top of the page. The principal's page uses it until a real photo exists.
+On **About pages**, **Portrait placeholder label** shows a labeled square photo placeholder at the top of the page. The principal's page uses it until a real photo exists. Upload the photo in **Portrait photo** to replace it.
+
+On **Families pages**, **Page photo placeholder label** names the photo a page still needs, for example "Preschoolers at a reading table". Upload it in **Page photo** to replace the placeholder.
 
 Headings in **Content** fit under the page title by themselves: a "Heading 1" shows as a section heading, and a heading never skips a level.
 
@@ -78,10 +80,21 @@ The **Homepage** entry holds the headline, the three pride numbers and the princ
 
 ### Add a photo, and describe it
 
+**Which photos are still needed?** Every striped box on the site is a photo waiting to be added, and its label says what to take. Each one has a photo field in Pages CMS:
+
+| Striped box on the site | Where to upload it in Pages CMS |
+| --- | --- |
+| Top of the homepage | **Homepage** → **Hero photo** |
+| Next to the principal's welcome on the homepage | **Homepage** → **Welcome photo** |
+| Top of the principal's page | **About pages** → *A message from the principal* → **Portrait photo** |
+| Top of the Athletics, Before & after care and Preschool pages | **Families pages** → the page → **Page photo** |
+
+The map on the Contact page is not a photo; an admin replaces it.
+
 1. In a photo field, click it and upload the image (JPG, PNG or WebP). Use photos of Courtenay students only, and only students with a media release on file. Never use stock photos.
 2. Fill in the **Photo description** next to it. Describe what is happening, for example "Second graders reading together in the library". People who use screen readers hear this description.
 
-**If a photo has no description, the site does not show the photo.** A news post then uses the text-only card, a staff member shows their initials, and the homepage shows its labeled placeholder. Nothing breaks, but the photo stays hidden until you add a description and save.
+**If a photo has no description, the site does not show the photo.** A news post then uses the text-only card, a staff member shows their initials, and every other photo shows its labeled placeholder. The same happens if a photo is deleted from the media library. Nothing breaks, but the photo stays hidden until you add a description and save.
 
 The site makes smaller copies of every photo for phones by itself. Upload the original.
 

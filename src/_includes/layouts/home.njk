@@ -61,7 +61,7 @@ layout: layouts/base.njk
 
 <section class="section section--alt home-welcome" data-home-section="welcome" aria-labelledby="home-welcome-title">
   <div class="container home-welcome__grid">
-    <div class="home-welcome__photo">{% placeholder welcome_photo_placeholder, "1 / 1" %}</div>
+    <div class="home-welcome__photo">{% photoSlot welcome_photo, welcome_photo_alt, welcome_photo_placeholder, "1 / 1", "(min-width: 1024px) 300px, (min-width: 768px) 280px, 240px" %}</div>
     <div class="home-welcome__text">
       <h2 class="section-title {{ welcome_title | headingClass }}" id="home-welcome-title">{{ welcome_title }}</h2>
       <div class="prose">{{ content | bodyHeadings(2) | safe }}</div>

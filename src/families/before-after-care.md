@@ -2,9 +2,8 @@
 title: Before & after care
 intro: Care after school every school day until 5:00 pm.
 order: 5
+photo_placeholder: Students playing a game in after-school care
 ---
-{% placeholder "Students playing a game in after-school care", "3 / 2" %}
-
 ## After-school care
 
 After-school care runs every school day until 5:00 pm. Both programs charge tuition, and both offer help paying it.

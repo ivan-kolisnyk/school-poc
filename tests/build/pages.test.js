@@ -233,6 +233,50 @@ test("a portrait placeholder comes from the front matter, above the body", () =>
   if (principal) assert.doesNotMatch(readFileSync(path.join(root, principal.file), "utf8"), /page-portrait/, "no layout markup in the rich-text body");
 });
 
+// ---------- Photo slots (portrait and page photo, uploaded in Pages CMS) ----------
+
+const photoFixture = (name) => page(`fixture-pages/${name}/index.html`, "pages-fixtures");
+
+test("uploaded portrait and page photo replace their placeholders, above the body", () => {
+  const body = photoFixture("photos").querySelector("main .page-body");
+  const portrait = body.querySelector(".page-portrait img");
+  assert.equal(portrait.getAttribute("alt"), "The fixture portrait photo");
+  assert.ok(portrait.classList.contains("photo-slot"));
+  assert.ok(portrait.getAttribute("src").startsWith(`${PREFIX}/img/`), "a responsive picture from the image plugin");
+  assert.equal(body.querySelector(".page-photo img").getAttribute("alt"), "The fixture page photo");
+  assert.equal(body.querySelectorAll(".ph").length, 0, "no placeholders once the photos are in");
+  const order = body.childNodes.filter((n) => n.nodeType === 1).slice(0, 3).map((n) => n.classList.value[0] ?? n.tagName);
+  assert.deepEqual(order, ["page-portrait", "page-photo", "P"]);
+});
+
+test("a photo without a description or file shows its placeholder and warns", () => {
+  const body = photoFixture("photo-problems").querySelector("main .page-body");
+  assert.equal(body.querySelectorAll("img, picture").length, 0);
+  assert.equal(body.querySelector(".page-portrait .ph").getAttribute("aria-label"), "Photo placeholder: Fixture portrait");
+  assert.equal(body.querySelector(".page-photo .ph").getAttribute("aria-label"), "Photo placeholder: Fixture page photo");
+  const log = buildLog("pages-fixtures");
+  assert.match(log, /\[photos\].*photo-problems\.md: has a photo \(\/images\/logo\.png\) but no photo description/);
+  assert.match(log, /\[photos\].*photo-problems\.md: photo file not found: \/images\/deleted-page-photo\.jpg/);
+});
+
+test("a page with no photo and no placeholder label has no photo slot", () => {
+  const body = fixture().querySelector("main .page-body");
+  assert.equal(body.querySelector(".page-photo"), null);
+});
+
+test("content pages show their photo slots from the front matter, never from the rich-text body", () => {
+  for (const name of ["about", "families"]) {
+    for (const e of sectionEntries(name)) {
+      if (!e.file.endsWith(".md")) continue;
+      const src = readFileSync(path.join(root, e.file), "utf8");
+      assert.doesNotMatch(src.replace(/^---[\s\S]*?\n---/, ""), /\{%\s*placeholder\b/, `${e.file}: placeholder in the body; use photo_placeholder`);
+      if (!e.url || (!e.data.photo_placeholder && !e.data.photo)) continue;
+      const slot = page(pageFile(e.url)).querySelector("main .page-body > .page-photo");
+      assert.ok(slot && (slot.querySelector(".ph") || slot.querySelector("img")), `${e.file}: photo slot`);
+    }
+  }
+});
+
 test("inline images: an existing one is a responsive picture; missing ones are left out with a warning", () => {
   const body = fixture().querySelector("main .page-body");
   const img = body.querySelector('picture img[alt="The Courtenay tiger shield"]');

@@ -5,8 +5,10 @@ layout: layouts/base.njk
     reading column. A section hub (the page at its nav.json URL) lists the section's pages
     as link rows under its body.
     Front matter: title, intro?, section (about | families | enroll | contact), order,
-    portrait_placeholder? (a labeled square photo placeholder above the body, kept out of the
-    rich-text body so the CMS editor cannot drop its wrapper).
+    portrait? + portrait_alt? + portrait_placeholder? (a square headshot, e.g. the principal),
+    photo? + photo_alt? + photo_placeholder? (a 3:2 photo at the top of the page). Each is a photo
+    slot: the uploaded photo, else the labeled placeholder, else nothing. Both sit above the
+    rich-text body, kept out of it so the CMS editor cannot drop their wrappers.
     Editor headings in the body are re-levelled under the h1 (lib/content.js). -#}
 {%- set sectionUrl = paths[section] if section else false -%}
 {%- set isHub = sectionUrl and page.url == sectionUrl -%}
@@ -20,8 +22,11 @@ layout: layouts/base.njk
 <div class="section">
   <div class="container">
     <div class="page-body prose">
-      {%- if portrait_placeholder %}
-      <div class="page-portrait">{% placeholder portrait_placeholder, "1 / 1" %}</div>
+      {%- if portrait or portrait_placeholder %}
+      <div class="page-portrait">{% photoSlot portrait, portrait_alt, portrait_placeholder, "1 / 1", "240px" %}</div>
+      {%- endif %}
+      {%- if photo or photo_placeholder %}
+      <div class="page-photo">{% photoSlot photo, photo_alt, photo_placeholder, "3 / 2", "(min-width: 744px) 680px, 100vw" %}</div>
       {%- endif %}
       {{ content | bodyHeadings(1) | safe }}
       {%- set children = (collections["section_" + section] or []) if isHub else [] %}

@@ -11,6 +11,7 @@ import { eventWhen, eventsWithin, groupByMonth, chicagoDay } from "./lib/events.
 import { staffGroups, initials, staffPhotoIssue } from "./lib/staff.js";
 import { nextHeadlines, newsDay, hasPhoto, photoIssue } from "./lib/news.js";
 import { heroPhotoIssue } from "./lib/home.js";
+import { photoSlot, photoSlotIssue } from "./lib/photo-slot.js";
 import { homeMenuDays, menuWeeks } from "./lib/menus.js";
 
 export default function (eleventyConfig) {
@@ -170,6 +171,22 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addShortcode("icon", icon);
   eleventyConfig.addShortcode("placeholder", placeholder);
+
+  // Photo slots (lib/photo-slot.js): the uploaded photo, or the labeled placeholder until there is
+  // one. A photo without a description or file shows the placeholder and warns once per page.
+  //   {% photoSlot photo, photo_alt, photo_placeholder, "3 / 2", "(min-width: 744px) 680px, 100vw" %}
+  const slotWarned = new Set();
+  eleventyConfig.addShortcode("photoSlot", function (src, alt, label, ratio, sizes) {
+    const inputPath = this.page?.inputPath ?? "?";
+    const exists = (s) => imageExists(s, { page: { inputPath } });
+    const issue = photoSlotIssue(src, alt, exists);
+    const key = `${inputPath}|${src}`;
+    if (issue && !slotWarned.has(key)) {
+      slotWarned.add(key);
+      console.warn(`[photos] ${inputPath}: ${issue}; showing the placeholder.`);
+    }
+    return photoSlot({ src, alt, label, ratio, sizes }, exists);
+  });
   eleventyConfig.addFilter("linkPhrase", linkPhrase);
 
   // ---------- Inner pages (DESIGN.md 10.2, 10.4, 10.10) ----------
