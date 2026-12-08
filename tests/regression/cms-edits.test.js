@@ -136,7 +136,7 @@ const POSTS = postCount(); // what the list must hold after the edits
 const staffDir = path.join(copy, entry("staff").path);
 const later = cmsCreate("staff", { name: "Mr. Later Email", role: "Teacher", group: "3–5" });
 cmsEdit("staff", path.join(entry("staff").path, later), { email: "later.email@cps.edu" });
-cmsCreate("staff", { name: "Ms. New Teacher", role: "Teacher", group: "K–2", email: "newteacher@cps.edu",
+const newTeacher = cmsCreate("staff", { name: "Ms. New Teacher", role: "Teacher", group: "K–2", email: "newteacher@cps.edu",
   photo: staffPhoto, photo_alt: "Ms. New Teacher smiling" });
 unlinkSync(path.join(staffDir, cmsCreate("staff", { name: "Mr. Moved Away", role: "Teacher", group: "6–8" })));
 
@@ -154,6 +154,14 @@ const letter = cmsCreate("about", { title: "Welcome letter", intro: "From the pr
   portrait_placeholder: "Principal Mendez" }, "<div class=\"page-portrait\">old wrapper</div>\n\nDear families,\n");
 cmsEdit("about", path.join(entry("about").path, letter), { portrait_placeholder: "Principal Mendez" },
   `![Principal Mendez](${staffPhoto})\n\nDear families, welcome!\n`);
+
+// Structure: a new class with its team picked from Staff (Pages CMS stores the staff file's
+// path), a Learning page saved as a draft, and a new council with members and an open seat.
+cmsCreate("classrooms", { title: "Art studio", order: 0, team: [`${entry("staff").path}/${newTeacher}`] },
+  "<h1>Hello families</h1><p>We paint every week.</p>\n");
+cmsCreate("learning", { title: "Library time", intro: "Not ready yet.", order: 9, draft: true }, "Draft.\n");
+cmsCreate("involved", { title: "Safety committee", intro: "Keeping school safe.", order: 9,
+  members: [{ name: "Ms. Safe Chair", role: "Chair" }], openings: "Two parent seats." }, "We meet monthly.\n");
 
 // School details: the calendar feed address, new hours, a changed staff link list.
 const site = JSON.parse(readFileSync(path.join(copy, "src/_data/site.json"), "utf8"));
@@ -248,6 +256,22 @@ test("pages: the dropdowns follow the edits; pasted H1/H4 headings are demoted",
   const welcome = edited("about/welcome-letter/index.html");
   assert.equal(welcome.querySelector("main .page-portrait .ph").getAttribute("aria-label"), "Photo placeholder: Principal Mendez", "portrait comes from the layout");
   assert.ok(welcome.querySelector("main .page-body picture img"), "inline image in a page body");
+});
+
+test("structure: a new class shows its team, a draft stays hidden, a new council shows its parts", () => {
+  const nav = edited("index.html").querySelector("header nav");
+  const classes = edited("learning/classrooms/index.html").querySelectorAll("main .link-rows a");
+  assert.equal(text(classes[0].querySelector(".link-row__title")), "Art studio");
+  assert.equal(text(classes[0].querySelector(".link-row__intro")), "Ms. New Teacher");
+  const art = edited("learning/classrooms/art-studio/index.html");
+  assert.deepEqual(art.querySelectorAll(".classroom-team .staff-card__name").map(text), ["Ms. New Teacher"]);
+  assert.match(text(art.querySelector("main .page-body")), /We paint every week\./);
+  assert.ok(!nav.querySelectorAll("#subnav-learning a").map(text).includes("Library time"), "a draft is not in the menu");
+  assert.equal(existsSync(path.join(editedOut, "learning/library-time/index.html")), false, "a draft is not built");
+  assert.ok(nav.querySelectorAll("#subnav-involved a").map(text).includes("Safety committee"));
+  const council = text(edited("get-involved/safety-committee/index.html").querySelector("main .page-body"));
+  assert.match(council, /Ms\. Safe Chair, Chair/);
+  assert.match(council, /Open seats Two parent seats\./);
 });
 
 test("school details and alert: new hours shown, unsafe alert link dropped with a warning", () => {

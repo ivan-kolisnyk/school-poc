@@ -7,8 +7,9 @@
     "label": "Principal",
     "submenu": "Páginas de {label}",
     "about": "Quiénes somos",
+    "learning": "Aprendizaje",
     "families": "Para familias",
-    "enroll": "Inscripción",
+    "involved": "Cómo participar",
     "news": "Noticias y eventos",
     "contact": "Contáctenos"
   },
@@ -19,13 +20,14 @@
       { "key": "lunchMenu", "label": "Menú del almuerzo" },
       { "key": "parentPortal", "label": "Portal para padres" },
       { "key": "enroll", "label": "Inscripción" },
-      { "key": "care", "label": "Cuidado antes y después de clases" },
+      { "key": "care", "label": "Programas después de clases" },
       { "key": "contact", "label": "Contáctenos" }
     ]
   },
   "buttons": {
     "search": "Buscar en el sitio",
-    "menu": "Menú"
+    "menu": "Menú",
+    "enroll": "Inscríbase"
   },
   "alertLabels": {
     "notice": "Aviso",
@@ -70,6 +72,18 @@
   "pages": {
     "inSection": "En esta sección"
   },
+  "classrooms": {
+    "title": "Salones de clase",
+    "messageHeading": "Sobre nuestra clase",
+    "teamHeading": "Nuestro equipo",
+    "all": "Todos los salones de clase"
+  },
+  "councils": {
+    "members": "Integrantes",
+    "meetings": "Reuniones",
+    "openings": "Puestos vacantes",
+    "join": "Cómo integrarse"
+  },
   "breadcrumb": {
     "label": "Ruta de navegación",
     "home": "Inicio"
@@ -111,6 +125,8 @@
     "newsHeading": "Noticias de los Tigres",
     "seeAllNews": "Ver todas las noticias",
     "eventsHeading": "Próximos eventos",
+    "visionHeading": "Nuestra visión",
+    "aboutLink": "Más sobre la escuela Courtenay",
     "readFullMessage": "Leer el mensaje completo"
   },
   "menu": {

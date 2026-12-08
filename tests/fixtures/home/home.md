@@ -14,6 +14,7 @@ pride:
     label: Grades
   - value: "00:1"
     label: Student–teacher ratio
+vision: Every child is known, challenged and cared for.
 welcome_title: A message from the principal
 welcome_photo_placeholder: Principal Mendez
 welcome_link: /about/principal/

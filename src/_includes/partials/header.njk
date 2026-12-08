@@ -47,6 +47,10 @@
     </div>
 
     <div class="site-header__actions">
+      {#- Enroll is a button, not a menu section (DESIGN.md 10.2). Phones reach it through the
+          quick tasks in the menu, so the button shows from tablet width up. #}
+      <a class="header-btn header-btn--enroll" href="{{ paths.enroll }}"
+        {%- if page.url == paths.enroll %} aria-current="page"{% endif %}>{{ strings.buttons.enroll }}</a>
       <button class="header-btn header-btn--icon" type="button" data-search-toggle aria-expanded="false" aria-controls="site-search">
         {%- icon "search" -%}
         <span class="visually-hidden">{{ strings.buttons.search }}</span>

@@ -27,14 +27,25 @@ test("skip link is the first focusable element and targets main#main", () => {
   assert.ok(home.querySelector("main#main"));
 });
 
-test("header nav has exactly the five top-level items", () => {
+test("header nav has exactly the six top-level items", () => {
   const links = page("index.html").querySelectorAll("header nav > ul > li > a");
-  assert.deepEqual(links.map(text), ["About", "Families", "Enroll", "News & Events", "Contact"]);
+  assert.deepEqual(links.map(text), ["About", "Learning", "Families", "Get Involved", "News & Events", "Contact"]);
+});
+
+test("Enroll is the gold header button on every page, not a menu section", () => {
+  for (const file of ["index.html", "about/index.html", "news/index.html"]) {
+    const btn = page(file).querySelector("header .site-header__actions a.header-btn--enroll");
+    assert.ok(btn, file);
+    assert.equal(text(btn), strings.buttons.enroll);
+    assert.equal(btn.getAttribute("href"), "/school-poc/enroll/");
+  }
+  assert.equal(page("enroll/index.html").querySelector(".header-btn--enroll").getAttribute("aria-current"), "page");
+  assert.ok(!page("index.html").querySelector(".header-btn--enroll").getAttribute("aria-current"));
 });
 
 test("nav.json is structure only; labels come from strings", () => {
   const nav = JSON.parse(readFileSync(path.join(root, "src/_data/nav.json"), "utf8"));
-  assert.deepEqual(nav.map((i) => i.key), ["about", "families", "enroll", "news", "contact"]);
+  assert.deepEqual(nav.map((i) => i.key), ["about", "learning", "families", "involved", "news", "contact"]);
   for (const item of nav) {
     assert.deepEqual(Object.keys(item).sort(), ["key", "url"]);
     assert.equal(typeof strings.nav[item.key], "string", item.key);
@@ -73,14 +84,14 @@ test("mobile menu repeats the six quick tasks at the bottom", () => {
   const menu = home.querySelector(`#${home.querySelector("[data-menu-toggle]").getAttribute("aria-controls")}`);
   const tasks = menu.querySelectorAll(".quick-tasks a");
   assert.deepEqual(tasks.map(text), [
-    "Calendar", "Lunch menu", "Parent portal", "Enroll", "Before & after care", "Contact",
+    "Calendar", "Lunch menu", "Parent portal", "Enroll", "After school", "Contact",
   ]);
   assert.deepEqual(tasks.map((a) => a.getAttribute("href")), [
     "/school-poc/events/",
     "/school-poc/families/lunch-menu/",
     site.links.parentPortal,
     "/school-poc/enroll/",
-    "/school-poc/families/before-after-care/",
+    "/school-poc/families/before-after-school/",
     "/school-poc/contact/",
   ]);
 });

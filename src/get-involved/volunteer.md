@@ -1,7 +1,7 @@
 ---
 title: Volunteer
 intro: Families and neighbors can help at Courtenay.
-order: 6
+order: 1
 ---
 Chicago Public Schools (CPS) asks every volunteer to apply before they start.
 

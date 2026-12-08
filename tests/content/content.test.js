@@ -30,7 +30,7 @@ test("no page carries stale school-year text", () => {
 });
 
 test("key pages have real content", () => {
-  for (const p of ["about/tours/index.html", "enroll/index.html", "families/preschool/index.html", "contact/index.html"]) {
+  for (const p of ["about/tours/index.html", "enroll/index.html", "learning/pre-k/index.html", "contact/index.html"]) {
     if (!has(p)) continue;
     assert.ok(text(page(p).querySelector("main .page-body")).length > 200, `${p} is nearly empty`);
   }
@@ -66,8 +66,8 @@ test("staff job titles spell out abbreviations", () => {
 });
 
 test("the PAC page promises nothing the school has not confirmed", (t) => {
-  if (!has("about/lsc-pac/index.html")) return t.skip("no LSC & PAC page");
-  const body = text(page("about/lsc-pac/index.html").querySelector("main .page-body"));
+  if (!has("get-involved/pac/index.html")) return t.skip("no PAC page");
+  const body = text(page("get-involved/pac/index.html").querySelector("main .page-body"));
   assert.doesNotMatch(body, /calendar/i);
   assert.doesNotMatch(body, /2023|2024/);
 });

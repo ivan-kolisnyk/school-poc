@@ -1,6 +1,6 @@
 ---
-title: Before & after care
-intro: Care after school every school day until 5:00 pm.
+title: Before & after school
+intro: Care until 5:00 pm, classes after school, and sports teams.
 order: 5
 photo_placeholder: Students playing a game in after-school care
 ---
@@ -24,4 +24,8 @@ Academic and enrichment classes run from dismissal to 4:00 pm, one day a week. E
 
 ## Sports
 
-Students can join Chicago Public Schools sports teams in fall, winter and spring. See [Athletics](/families/athletics/).
+Courtenay students play on teams through SCORE, the after-school sports program of Chicago Public Schools (CPS). Teams play in the fall, winter and spring seasons.
+
+Read about the [CPS elementary sports program](https://cpsathletics.com/cps-elementary-sports-program-overview-2/).
+
+To find out which teams are open this season, call the main office at [(773) 534-5790](tel:+17735345790).

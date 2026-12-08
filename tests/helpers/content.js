@@ -92,20 +92,21 @@ function pageUrl(file, data) {
   return rel === "index" ? "/" : rel.endsWith("/index") ? `/${rel.slice(0, -"index".length)}` : `/${rel}/`;
 }
 
-/** Every content page and menu entry editors manage: { file, data, url }. */
+/** Every content page and menu entry editors manage: { file, data, url }. Drafts are not built. */
 export function sitePages() {
   return walkTemplates()
     .map((file) => {
       const data = templateData(file);
       return { file: path.relative(root, file), data, url: pageUrl(file, data) };
-    });
+    })
+    .filter((p) => p.data.draft !== true);
 }
 
 /** What a section's dropdown must list: the pages with that `section`, hub excluded, by order then title. */
 export function sectionEntries(key) {
   const hub = navData().find((n) => n.key === key)?.url;
   return sitePages()
-    .filter((p) => p.data.section === key && p.url !== hub && p.data.eleventyExcludeFromCollections !== true)
+    .filter((p) => p.data.section === key && p.url !== hub && p.data.eleventyExcludeFromCollections !== true && p.data.in_menu !== false)
     .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || String(a.data.title).localeCompare(String(b.data.title)));
 }
 

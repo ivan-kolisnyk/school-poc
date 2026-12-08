@@ -1,0 +1,6 @@
+{
+  "layout": "layouts/classroom.njk",
+  "section": "learning",
+  "in_menu": false,
+  "tags": "classroom"
+}

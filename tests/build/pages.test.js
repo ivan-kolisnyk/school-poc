@@ -168,14 +168,14 @@ test("hub page header: breadcrumb Home only", () => {
 });
 
 test("hub pages list their section's pages as link rows, matching the dropdown", () => {
-  for (const key of ["about", "families", "contact"]) {
-    const hub = page(`${key}/index.html`).querySelector("main .link-rows");
+  for (const key of ["about", "learning", "families", "involved", "contact"]) {
+    const hub = page(pageFile(navData().find((n) => n.key === key).url)).querySelector("main .link-rows");
     assert.ok(hub, `${key} hub has link rows`);
     const rows = hub.querySelectorAll("a").map((a) => a.getAttribute("href"));
     const menu = page("index.html").querySelectorAll(`#subnav-${key} a`).map((a) => a.getAttribute("href"));
     assert.deepEqual(rows, menu, key);
   }
-  assert.equal(Boolean(page("enroll/index.html").querySelector("main .link-rows")), sectionEntries("enroll").length > 0, "Enroll lists children only if it has some");
+  assert.equal(page("enroll/index.html").querySelector("main .link-rows"), null, "Enroll is a single page, not a section");
 });
 
 // ---------- Content body (10.10) ----------
@@ -189,7 +189,7 @@ test("external links in page bodies carry the external icon with a label", () =>
   const mail = body.querySelectorAll("a").find((a) => a.getAttribute("href") === "mailto:Courtenay_Tigers@cps.edu");
   assert.ok(mail, "email link");
   assert.equal(mail.querySelector("svg"), null, "mailto is not external");
-  const internal = body.querySelectorAll("a").find((a) => a.getAttribute("href") === `${PREFIX}/families/preschool/`);
+  const internal = body.querySelectorAll("a").find((a) => a.getAttribute("href") === `${PREFIX}/learning/pre-k/`);
   assert.ok(internal, "site paths in bodies carry the prefix");
   assert.equal(internal.querySelector("svg"), null);
 });

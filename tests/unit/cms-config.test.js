@@ -17,7 +17,7 @@ function walk(fields, fn) {
 
 test("entries exist for all editable content", () => {
   const labels = cfg.content.map((e) => e.label);
-  for (const l of ["School details", "Alert banner", "Homepage", "News", "About pages", "Families pages", "Enroll page", "Contact page", "Staff"]) {
+  for (const l of ["School details", "Alert banner", "Homepage", "News", "About pages", "Learning pages", "Classrooms", "Families pages", "Get Involved pages", "Enroll page", "Contact page", "Staff"]) {
     assert.ok(labels.includes(l), `missing entry ${l}`);
   }
 });
@@ -76,13 +76,32 @@ test("collection and file paths exist; calendar.json is not referenced", () => {
 });
 
 test("page entries: section only hidden, order is a number", () => {
-  for (const name of ["about", "families", "enroll", "contact"]) {
+  for (const name of ["about", "learning", "families", "involved", "enroll", "contact"]) {
     const e = entry(name);
     const section = field(e, "section");
     assert.equal(section.hidden, true, `${name} section must be hidden`);
     assert.equal(section.default, name);
     if (e.type === "collection") assert.equal(field(e, "order").type, "number");
   }
+});
+
+test("every page collection has a Draft switch, so unfinished pages stay off the site", () => {
+  for (const name of ["about", "learning", "classrooms", "families", "involved"]) {
+    const draft = field(entry(name), "draft");
+    assert.ok(draft, `${name} has a draft field`);
+    assert.equal(draft.type, "boolean");
+    assert.match(draft.description, /not on the website/);
+  }
+});
+
+test("classrooms: the team is picked from the Staff entries, several per class", () => {
+  const team = field(entry("classrooms"), "team");
+  assert.equal(team.type, "reference");
+  assert.equal(team.options.collection, "staff");
+  assert.equal(team.options.multiple, true);
+  assert.equal(team.options.value, undefined, "the default value (the staff file path) is what the site looks up");
+  assert.ok(entry("classrooms").exclude.includes("classrooms.json"));
+  assert.ok(entry("learning").exclude.includes("classrooms"), "classes are edited in Classrooms, not Learning pages");
 });
 
 test("help text on risky fields", () => {

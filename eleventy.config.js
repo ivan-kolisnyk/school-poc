@@ -8,7 +8,7 @@ import { normalizeHeadings, safeHref, imageRefs } from "./lib/content.js";
 import { icon, placeholder, headingClass, linkPhrase, externalKind, externalIcon, docLink, callout } from "./lib/shortcodes.js";
 import loadStrings from "./src/_data/strings.js";
 import { eventWhen, eventsWithin, groupByMonth, chicagoDay } from "./lib/events.js";
-import { staffGroups, initials, staffPhotoIssue } from "./lib/staff.js";
+import { staffGroups, initials, staffPhotoIssue, teamMembers } from "./lib/staff.js";
 import { nextHeadlines, newsDay, hasPhoto, photoIssue } from "./lib/news.js";
 import { heroPhotoIssue } from "./lib/home.js";
 import { photoSlot, photoSlotIssue } from "./lib/photo-slot.js";
@@ -37,6 +37,12 @@ export default function (eleventyConfig) {
   };
 
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
+
+  // Drafts: a page saved in Pages CMS with "Draft" ticked is not built at all: no page, no menu
+  // entry, no search result. Unticking it publishes the page on the next build.
+  eleventyConfig.addPreprocessor("drafts", "*", (data) => {
+    if (data.draft === true) return false;
+  });
 
   // Every <img> in the output becomes AVIF + WebP + original at these widths (DESIGN.md 9).
   // Templates always set `sizes`; logos opt out with `eleventy:ignore`.
@@ -103,6 +109,26 @@ export default function (eleventyConfig) {
     return staffGroups(items, loadStrings().staff.groups);
   });
   eleventyConfig.addFilter("staffPhoto", (data) => Boolean(String(data?.photo ?? "").trim()) && staffPhotoIssue(data, (src, d) => imageExists(src, d)) === null);
+  // Classrooms (src/learning/classrooms/, tagged "classroom"): published classes by menu order.
+  // A class's team is picked in Pages CMS from the staff entries; someone removed from the
+  // directory drops off the team with a warning (never a build failure).
+  eleventyConfig.addCollection("classrooms", (api) =>
+    api.getFilteredByTag("classroom").slice()
+      .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || String(a.data.title).localeCompare(String(b.data.title)))
+  );
+  const teamWarned = new Set();
+  eleventyConfig.addFilter("teamMembers", (paths, staffItems, inputPath) => {
+    const { members, missing } = teamMembers(paths, staffItems);
+    for (const p of missing) {
+      const key = `${inputPath}|${p}`;
+      if (inputPath && !teamWarned.has(key)) {
+        teamWarned.add(key);
+        console.warn(`[classrooms] ${inputPath}: team member not in the staff directory: ${p}; left out.`);
+      }
+    }
+    return members;
+  });
+
   // Test-only hook: add the fixture people in STAFF_FIXTURES_DIR as if they were in src/staff/people/.
   if (process.env.STAFF_FIXTURES_DIR) {
     const dir = path.resolve(process.env.STAFF_FIXTURES_DIR);
@@ -193,12 +219,13 @@ export default function (eleventyConfig) {
   // Pages say which section they belong to (`section`) and where they sit in its menu (`order`).
   // A section's hub is its nav.json URL; every other page with that section is a child. Menu-only
   // entries (`permalink: false`) link elsewhere through `external_url` (another site) or
-  // `menu_url` (a page built elsewhere, e.g. /staff/).
+  // `menu_url` (a page built elsewhere, e.g. /staff/). Pages with `in_menu: false` (one page
+  // per classroom) keep their section for the breadcrumb but stay out of the dropdown.
   const nav = JSON.parse(readFileSync(path.join(inputDir, "_data/nav.json"), "utf8"));
   for (const { key, url } of nav) {
     eleventyConfig.addCollection(`section_${key}`, (api) =>
       api.getAll()
-        .filter((item) => item.data.section === key && item.url !== url)
+        .filter((item) => item.data.section === key && item.url !== url && item.data.in_menu !== false)
         .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.data.title.localeCompare(b.data.title))
     );
   }
@@ -226,6 +253,8 @@ export default function (eleventyConfig) {
       return ext + close(tokens, idx, options, env, self);
     };
   });
+  // Markdown text from a CMS text field (the council pages' meetings, openings, how to join).
+  eleventyConfig.addFilter("markdown", (text) => md.render(String(text ?? "").trim()));
   // {% doc "LSC minutes, Oct 2026", "/files/minutes.pdf", "PDF", "220 KB" %}
   eleventyConfig.addShortcode("doc", (label, url, type, size) => docLink(externalLabels, label, url, type, size));
   // {% callout %}Markdown…{% endcallout %} or {% callout "Deadline" %}…{% endcallout %}

@@ -11,10 +11,10 @@ if (!existsSync(`${SITE}/news`)) {
 const es = JSON.parse(readFileSync("tests/fixtures/strings-es-sample.json", "utf8"));
 const post = readdirSync(`${SITE}/news`, { withFileTypes: true }).find((d) => d.isDirectory() && d.name !== "page")?.name;
 const pages = [
-  "/", "/news/", `/news/${post}/`, "/events/", "/about/", "/families/preschool/",
+  "/", "/news/", `/news/${post}/`, "/events/", "/about/", "/learning/pre-k/",
   "/enroll/", "/staff/", "/contact/", "/search/", "/404.html",
 ];
-const widths = [320, 390, 768, 1024, 1440];
+const widths = [320, 390, 768, 1024, 1280, 1440];
 
 /**
  * Labels that do not fit their own box (buttons, nav rows, tiles, links styled as controls):
@@ -82,7 +82,7 @@ for (const p of pages) {
   });
 }
 
-// The nav and quick-task labels live in the mobile menu below 1024px.
+// The nav and quick-task labels live in the mobile menu below 1280px.
 for (const w of [320, 390]) {
   test(`mobile menu fits the longer labels at ${w}`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: 900 });

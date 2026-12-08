@@ -1,0 +1,26 @@
+---
+# The list of classrooms. Each class is a file in classrooms/, edited in Pages CMS as
+# "Classrooms"; a class shows here once it is published (Draft unticked).
+title: Classrooms
+intro: Meet the team in every class, from Pre-K to 8th grade.
+order: 2
+---
+{%- set classes = collections.classrooms or [] %}
+{%- if classes.length %}
+<ul class="link-rows" role="list">
+  {%- for room in classes %}
+  {%- set lead = room.data.team | teamMembers(collections.staff) | first %}
+  <li>
+    <a class="link-row" href="{{ room.url }}">
+      <span class="link-row__text">
+        <span class="link-row__title">{{ room.data.title }}</span>
+        {%- if lead %}
+        <span class="link-row__intro">{{ lead.name }}</span>
+        {%- endif %}
+      </span>
+      {%- icon "chevron-right" -%}
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endif %}

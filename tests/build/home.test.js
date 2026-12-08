@@ -30,11 +30,12 @@ const section = (name, variant) => home$(variant).querySelector(`main [data-home
 
 test("homepage sections come in the blueprint order", () => {
   const order = main().querySelectorAll("[data-home-section]").map((el) => el.getAttribute("data-home-section"));
-  const expected = ["hero", "actions", "tasks", "menu", "news", "events", "welcome"]
-    .filter((s) => s !== "news" || newsPosts().length > 0);
+  const expected = ["hero", "actions", "tasks", "menu", "news", "events", "vision", "welcome"]
+    .filter((s) => s !== "news" || newsPosts().length > 0)
+    .filter((s) => s !== "vision" || String(fm.vision ?? "").trim());
   assert.deepEqual(order, expected);
   assert.deepEqual(main("home-fixture").querySelectorAll("[data-home-section]").map((el) => el.getAttribute("data-home-section")),
-    ["hero", "actions", "tasks", "menu", "news", "events", "welcome"]);
+    ["hero", "actions", "tasks", "menu", "news", "events", "vision", "welcome"]);
 });
 
 test("one h1, in the hero, with the headline and the highlight in gold", () => {
@@ -126,6 +127,20 @@ test("an unsafe welcome link is left out, with a build warning", () => {
   assert.match(buildLog("unsafe-link"), /\[links\].*index\.md.*welcome_link "javascript:alert\(1\)"/);
 });
 
+test("our vision: the sentence from the front matter and a link to About; hidden when empty", () => {
+  const v = section("vision");
+  if (String(fm.vision ?? "").trim()) {
+    assert.equal(text(v.querySelector(".home-vision__text")), String(fm.vision).trim());
+    assert.equal(v.querySelector("a").getAttribute("href"), `${PREFIX}/about/`);
+  } else {
+    assert.equal(v, null);
+  }
+  const f = section("vision", "home-fixture");
+  assert.equal(text(f.querySelector("h2")), "Our vision");
+  assert.equal(text(f.querySelector(".home-vision__text")), "Every child is known, challenged and cared for.");
+  assert.equal(section("vision", "welcome-photo"), null, "no vision, no band");
+});
+
 test("button pair: Enroll now then Book a tour", () => {
   const links = section("actions").querySelectorAll("a");
   assert.equal(links.length, 2);
@@ -139,13 +154,13 @@ test("button pair: Enroll now then Book a tour", () => {
 
 test("quick tasks: six links in order with the right destinations", () => {
   const links = section("tasks").querySelectorAll("a");
-  assert.deepEqual(links.map(text), ["Calendar", "Lunch menu", "Parent portal", "Enroll", "Before & after care", "Contact"]);
+  assert.deepEqual(links.map(text), ["Calendar", "Lunch menu", "Parent portal", "Enroll", "After school", "Contact"]);
   assert.deepEqual(links.map((a) => a.getAttribute("href")), [
     `${PREFIX}/events/`,
     `${PREFIX}/families/lunch-menu/`,
     site.links.parentPortal,
     `${PREFIX}/enroll/`,
-    `${PREFIX}/families/before-after-care/`,
+    `${PREFIX}/families/before-after-school/`,
     `${PREFIX}/contact/`,
   ]);
   assert.ok(section("tasks").querySelector(".quick-tasks--tiles"));
@@ -153,7 +168,7 @@ test("quick tasks: six links in order with the right destinations", () => {
 
 test("quick-task and nav URLs are each defined once", () => {
   const partial = readFileSync(path.join(root, "src/_includes/partials/quick-tasks.njk"), "utf8");
-  for (const url of ["/enroll/", "/contact/", "/events/", "/families/before-after-care/"]) {
+  for (const url of ["/enroll/", "/contact/", "/events/", "/families/before-after-school/"]) {
     assert.ok(!partial.includes(`"${url}"`), `quick-tasks.njk must not hard-code ${url}`);
   }
 });
